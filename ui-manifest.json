@@ -1,8 +1,8 @@
 {
-  "version": "0.4.32",
-  "file": "ui-0.4.32.tar.gz",
-  "sha256": "59fc54d3bb1370159c94741e5daa73aafb4df704661ca62bfd44c36a2eb2c15b",
-  "notes": "PC 管理端重设计：导航、表格、表单、智能路由与响应式布局升级",
-  "builtAt": "2026-11-27T11:21:10.659Z",
-  "sourceCommit": "e697b5a3688e5c3ce80f5a441ee5a4c831cf7595"
+  "version": "0.4.33",
+  "file": "ui-0.4.33.tar.gz",
+  "sha256": "8d3ccd68940d41492ece11ebcfc1cf89b2723606ea5982e5604c73863ea8c205",
+  "notes": "动态路由网关：版本化策略、串行 TTFT 容错、质量反馈、混合计费与管理端",
+  "builtAt": "2026-11-30T01:32:15.952Z",
+  "sourceCommit": "0370c532e935a1bb798fb2d5be45efc2b458a82f"
 }
