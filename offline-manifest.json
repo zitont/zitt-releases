@@ -1,8 +1,8 @@
 {
-  "version": "0.4.33",
-  "file": "zitt-admin-offline-0.4.33.html",
-  "sha256": "452b267c06dd4bb4e82c20e8f954336f5b5de793afa16da89cc5bb87fff1bc9f",
-  "notes": "动态路由网关：版本化策略、串行 TTFT 容错、质量反馈、混合计费与管理端",
-  "builtAt": "2026-11-30T01:32:15.982Z",
-  "sourceCommit": "0370c532e935a1bb798fb2d5be45efc2b458a82f"
+  "version": "0.4.36",
+  "file": "zitt-admin-offline-0.4.36.html",
+  "sha256": "cc2d6265173a92a565688285d266cb611bc64c88b03de8f28c5e4f22392b3d1d",
+  "notes": "v0.4.36：原创暗色绿主题、分类色卡、组件布局优化；桌面壳固定 1280×800",
+  "builtAt": "2026-12-02T08:26:55.771Z",
+  "sourceCommit": "b1e82263e6130b14999a85996bb1a5f9a9108c5f"
 }

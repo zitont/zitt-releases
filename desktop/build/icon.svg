@@ -1,0 +1,8 @@
+<!-- 打包用图标：与 public/icon.svg 同一矢量图形，但显式声明 512x512。
+     electron-builder 要求 Windows ≥256、macOS ≥512，public/icon.svg 声明的是 192 会被判为过小。
+     build/ 是 electron-builder 的默认构建资源目录，不参与 PWA 打包。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="512" height="512">
+  <rect width="192" height="192" rx="36" fill="#131a16"/>
+  <path d="M56 96h80M96 56v80" stroke="#25b26b" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="96" cy="96" r="40" fill="none" stroke="#5cd394" stroke-width="8"/>
+</svg>
