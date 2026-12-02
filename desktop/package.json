@@ -1,7 +1,7 @@
 {
   "name": "zitt-admin",
   "private": true,
-  "version": "0.4.36",
+  "version": "0.4.38",
   "type": "module",
   "main": "electron/main.cjs",
   "description": "zitt AI 网关管理端: 同一套代码覆盖 PWA / 桌面(Electron) / 移动(Capacitor)",

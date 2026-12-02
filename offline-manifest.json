@@ -1,8 +1,8 @@
 {
-  "version": "0.4.36",
-  "file": "zitt-admin-offline-0.4.36.html",
-  "sha256": "cc2d6265173a92a565688285d266cb611bc64c88b03de8f28c5e4f22392b3d1d",
-  "notes": "v0.4.36：原创暗色绿主题、分类色卡、组件布局优化；桌面壳固定 1280×800",
-  "builtAt": "2026-12-02T08:26:55.771Z",
-  "sourceCommit": "b1e82263e6130b14999a85996bb1a5f9a9108c5f"
+  "version": "0.4.38",
+  "file": "zitt-admin-offline-0.4.38.html",
+  "sha256": "26246030378de0e68c560b3e539cb19b270d7807c6993343a811fcdc1c54a045",
+  "notes": "v0.4.38：新外壳——六分区图标栏、顶栏常驻搜索、分区页签、地址可分享",
+  "builtAt": "2026-12-02T13:15:01.337Z",
+  "sourceCommit": "badbbc116587f7d999accb4c022301ff3b531063"
 }
