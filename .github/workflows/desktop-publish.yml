@@ -1,0 +1,88 @@
+# 桌面壳安装包：主仓 ui-release 把 desktop/（壳源文件 + desktop-manifest.json）连同同号 UI 包推上来后，
+# 这里在 Windows runner 上组装（壳 + 解开的 UI 包 = dist/）并打 nsis 安装包，
+# 用**本仓自带的 GITHUB_TOKEN** 挂到同号 release v<版本> —— 与 publish 一样，全程不需要跨仓令牌。
+#
+# 安装包只作 release 资产，不进 git：单文件 >100MB 会被 GitHub 拒收，且每版都会永久撑大本仓历史。
+# 与 publish（建 release、设 latest）并行触发：谁先到谁建 release，另一方只上传/补正文，不抢 latest。
+name: desktop-publish
+
+on:
+  push:
+    branches: [main]
+    paths: ["desktop/**"]
+  workflow_dispatch:   # 补打：release 已有 UI 包、只缺安装包时手动重跑
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-publish
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 读 desktop-manifest
+        id: m
+        run: |
+          set -euo pipefail
+          test -f desktop/desktop-manifest.json || { echo "!! 缺 desktop/desktop-manifest.json" >&2; exit 1; }
+          V=$(node -p "require('./desktop/desktop-manifest.json').version")
+          UI=$(node -p "require('./desktop/desktop-manifest.json').uiFile")
+          PV=$(node -p "require('./desktop/package.json').version")
+          [ "$V" = "$PV" ] || { echo "!! manifest 版本 $V 与壳 package.json $PV 不一致" >&2; exit 1; }
+          test -f "$UI" || { echo "!! manifest 指向的 UI 包 $UI 不在仓库里" >&2; exit 1; }
+          { echo "version=$V"; echo "ui=$UI"; } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 组装壳 + UI
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          # dist/ 就是 UI 包解开的内容（index.html + assets），与 electron-builder.yml 的 files: dist/** 对上
+          mkdir -p dist
+          tar -xzf "../${{ steps.m.outputs.ui }}" -C dist
+          test -f dist/index.html
+          ls dist electron build
+
+      - name: 安装依赖
+        working-directory: desktop
+        # 锁文件来自主仓同一提交：electron / electron-builder 的版本与工作站手工打包时一致
+        run: npm ci --no-audit --no-fund
+
+      - name: 打 nsis 安装包
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"   # 无代码签名证书，不让它去找
+        run: |
+          set -euo pipefail
+          npx --no-install electron-builder --win nsis --publish never
+          ls -l build-artifacts
+
+      - name: 挂到 release
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VER: ${{ steps.m.outputs.version }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(build-artifacts/*.exe build-artifacts/*.exe.blockmap)
+          [ ${#files[@]} -gt 0 ] || { echo "!! 没有产出 .exe" >&2; exit 1; }
+          NOTE="桌面壳安装包（Windows，未签名：首次运行如遇 SmartScreen 提示，点「更多信息 → 仍要运行」）。"
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            gh release upload "v$VER" "${files[@]}" --clobber
+          else
+            # publish 还没建好：先建，但不设 latest——latest 由 publish 按 UI 清单设置
+            gh release create "v$VER" "${files[@]}" --title "ui $VER" --latest=false --notes "$NOTE"
+          fi
+          echo "下载：https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VER"
