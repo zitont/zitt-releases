@@ -1,8 +1,8 @@
 {
-  "version": "0.4.39",
-  "file": "zitt-admin-offline-0.4.39.html",
-  "sha256": "4e0e1e479b75df368194024006794f7f0f2aa92b80f1aa6b24920ce7f2c37405",
-  "notes": "v0.4.39：智能路由退役——保留动态路由，无池模型走普通兜底",
-  "builtAt": "2026-12-03T05:57:37.330Z",
-  "sourceCommit": "9c0e901deb7d1f0278ad44431d821e93d4fd9ce5"
+  "version": "0.4.40",
+  "file": "zitt-admin-offline-0.4.40.html",
+  "sha256": "74b208a78744d0d7fb5dadf93f3e34f92c55cfb3f3857244e125aefc885e1c6c",
+  "notes": "v0.4.40：兑换码页、定价按通道分组、动态路由页布局重构、成员页重构",
+  "builtAt": "2026-12-03T10:41:05.725Z",
+  "sourceCommit": "a00adeb89c434aed36981fb2299223f549bb0377"
 }

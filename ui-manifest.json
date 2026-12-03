@@ -1,8 +1,8 @@
 {
-  "version": "0.4.39",
-  "file": "ui-0.4.39.tar.gz",
-  "sha256": "d953a4c5d0a76f51eea151f47be90777f314002ebbb99bdc356b8f55d0cfa148",
-  "notes": "v0.4.39：智能路由退役——保留动态路由，无池模型走普通兜底",
-  "builtAt": "2026-12-03T05:57:37.297Z",
-  "sourceCommit": "9c0e901deb7d1f0278ad44431d821e93d4fd9ce5"
+  "version": "0.4.40",
+  "file": "ui-0.4.40.tar.gz",
+  "sha256": "f6e8794ad0818fd24acd7fb3160737ff9ddf30d0f38459d4ecc7d43b8fdb5b7a",
+  "notes": "v0.4.40：兑换码页、定价按通道分组、动态路由页布局重构、成员页重构",
+  "builtAt": "2026-12-03T10:41:05.695Z",
+  "sourceCommit": "a00adeb89c434aed36981fb2299223f549bb0377"
 }
